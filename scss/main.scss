@@ -598,3 +598,256 @@ label:focus-visible {
     }
   }
 }
+
+
+
+// ==========================================================================
+// Pagina Curriculum Vitae: Timeline esperienze e colonna competenze
+// ==========================================================================
+.cv-profile-card {
+  background-color: $color-bg-subtle;
+  border: 1px solid $color-border;
+  border-left: 5px solid $color-dark-primary;
+  border-radius: $radius-md;
+  padding: 1.75rem;
+  margin-bottom: 2.5rem;
+
+  .cv-mini-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid $color-dark-primary;
+    flex-shrink: 0;
+  }
+
+  .cv-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.35rem;
+    font-size: 0.92rem;
+    color: $color-text-muted;
+
+    a {
+      color: $color-accent;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-dark-primary;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.cv-section-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: $color-dark-primary;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 2px solid $color-dark-primary;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .cv-section-code {
+    font-family: $font-mono;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $color-accent;
+  }
+}
+
+// Timeline verticale per esperienze e formazione
+.cv-timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 2px solid $color-border;
+  margin-bottom: 2.75rem;
+
+  .cv-item {
+    position: relative;
+    padding-bottom: 2rem;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -2.18rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: $color-dark-primary;
+      border: 3px solid $color-accent-light;
+    }
+  }
+
+  .cv-period {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $color-accent;
+    background-color: rgba(2, 132, 199, 0.08);
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.35rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .cv-role {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 0.2rem;
+  }
+
+  .cv-company {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $color-text-muted;
+    margin-bottom: 0.75rem;
+  }
+
+  .cv-tasks {
+    padding-left: 1.15rem;
+    margin-bottom: 0;
+    color: $color-text-main;
+    font-size: 0.95rem;
+
+    li {
+      margin-bottom: 0.4rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// Schede laterali per istruzione, competenze e lingue
+.cv-side-box {
+  background-color: #ffffff;
+  border: 1px solid $color-border;
+  border-top: 4px solid $color-dark-primary;
+  border-radius: $radius-md;
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+
+  h2 {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 1.1rem;
+  }
+
+  .edu-item {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid $color-border;
+
+    &:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-date {
+      font-family: $font-mono;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: $color-accent;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: $color-dark-primary;
+      margin-bottom: 0.15rem;
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: $color-text-muted;
+      margin-bottom: 0;
+    }
+  }
+
+  .skill-group-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: $color-dark-secondary;
+    margin: 1rem 0 0.5rem;
+
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  .cv-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    li {
+      background-color: $color-bg-subtle;
+      color: $color-dark-primary;
+      border: 1px solid $color-border;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.35rem;
+    }
+  }
+}
+
+.cv-gdpr-note {
+  font-size: 0.84rem;
+  color: $color-text-muted;
+  border-top: 1px solid $color-border;
+  padding-top: 1.25rem;
+  margin-top: 2rem;
+}
+
+// Ottimizzazione per la stampa del CV dal browser
+@media print {
+  .site-header,
+  .site-footer,
+  .print-hide {
+    display: none !important;
+  }
+
+  .page-header {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    padding: 1rem 0 !important;
+    border-bottom: 2px solid #000000 !important;
+
+    .page-description,
+    .page-kicker {
+      color: #333333 !important;
+    }
+  }
+
+  .section-block {
+    padding: 1.5rem 0 !important;
+  }
+}
+
+
