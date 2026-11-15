@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio professionale di Alessandro Sambusida: Production Management, Business AI e Machine Learning avanzato.">
+  <title>Alessandro Sambusida | Production Management &amp; Business AI</title>
+
+  <!-- La mia favicon -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Font Google per una tipografia chiara e tecnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS (solo foglio di stile, nessun JavaScript) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Il mio foglio di stile compilato da Sass -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Barra di navigazione sticky accessibile su ogni dispositivo -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar-wrapper" aria-label="Navigazione principale">
+        <a href="index.html" class="brand-logo" aria-label="Torna alla pagina iniziale di Alessandro Sambusida">
+          <span class="brand-badge">AS</span>
+          <span>Alessandro Sambusida</span>
+        </a>
+
+        <!-- Controllo menu mobile in puro CSS -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" aria-label="Apri o chiudi il menu di navigazione">
+        <label for="menu-toggle" class="menu-toggle-btn">Menu</label>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="progetti.html">Progetti</a></li>
+          <li><a href="cv.html">Curriculum Vitae</a></li>
+          <li><a href="contattami.html">Contattami</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sezione principale di presentazione -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="tech-kicker">Operations &bull; Business AI &bull; Machine Learning</span>
+            <h1 id="hero-heading" class="hero-title">Unisco la gestione industriale ai modelli avanzati di Intelligenza Artificiale.</h1>
+            <p class="hero-lead">
+              Sono Alessandro Sambusida. Ho maturato una solida esperienza nel monitoraggio dei processi produttivi, nell'ottimizzazione dei costi e nel coordinamento di team fino a 250 risorse. Oggi integro questo background gestionale e giuridico con il Machine Learning avanzato e l'analisi dei dati per guidare l'efficienza operativa.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="progetti.html" class="btn-tech-primary">Esplora i miei progetti</a>
+              <a href="cv.html" class="btn-tech-outline">Leggi il mio CV</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <figure class="profile-frame mb-0">
+              <img src="assets/img/profilo-alessandro.jpg" alt="Ritratto fotografico di Alessandro Sambusida in primo piano con camicia azzurra">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione pilastri di competenza -->
+    <section class="section-block section-subtle" aria-labelledby="competenze-heading">
+      <div class="container">
+        <h2 id="competenze-heading" class="section-heading">I miei pilastri professionali</h2>
+        <p class="section-subtitle">
+          Un approccio orientato ai risultati che collega il controllo operativo dei processi aziendali con gli strumenti più efficaci della Data Science.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <div>
+                <span class="card-tag">01 / OPERATIONS</span>
+                <h3>Production Management &amp; Costi</h3>
+                <p>
+                  Pianificazione della produzione, controllo dei centri di costo, gestione stock, qualità di processo e coordinamento operativo di reparti complessi.
+                </p>
+              </div>
+              <ul class="tech-list" aria-label="Competenze operative">
+                <li>Gestione ~250 FTE</li>
+                <li>KPI &amp; Budget</li>
+                <li>Lean &amp; Qualità</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card">
+              <div>
+                <span class="card-tag">02 / DATA &amp; AI</span>
+                <h3>Machine Learning &amp; Business AI</h3>
+                <p>
+                  Sviluppo di pipeline analitiche, modelli predittivi di regressione e classificazione e dashboard interattive a supporto delle decisioni strategiche.
+                </p>
+              </div>
+              <ul class="tech-list" aria-label="Strumenti di Machine Learning e analisi">
+                <li>Python &amp; Scikit-Learn</li>
+                <li>XGBoost &amp; LassoCV</li>
+                <li>SQL &amp; Tableau</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-md-12 col-lg-4">
+            <article class="skill-card">
+              <div>
+                <span class="card-tag">03 / GOVERNANCE</span>
+                <h3>Visione Imprenditoriale &amp; Giuridica</h3>
+                <p>
+                  Laurea in Scienze Giuridiche ed esperienza diretta nella gestione imprenditoriale e commerciale, con attenzione alla conformità normativa e ai processi.
+                </p>
+              </div>
+              <ul class="tech-list" aria-label="Competenze gestionali e normative">
+                <li>Scienze Giuridiche</li>
+                <li>Gestione Clienti</li>
+                <li>Problem Solving</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione indicatori chiave -->
+    <section class="section-block" aria-labelledby="numeri-heading">
+      <div class="container">
+        <h2 id="numeri-heading" class="visually-hidden">Indicatori principali del mio percorso</h2>
+        <div class="metrics-banner">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="metric-item">
+                <span class="metric-value">~250 FTE</span>
+                <span class="metric-label">Risorse coordinate nella pianificazione produttiva</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="metric-item">
+                <span class="metric-value">12+ Anni</span>
+                <span class="metric-label">Esperienza tra produzione industriale e gestione</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="metric-item">
+                <span class="metric-value">AI + Ops</span>
+                <span class="metric-label">Integrazione tra processi reali e Machine Learning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer globale con link diretti -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center justify-content-between g-3">
+        <div class="col-md-6">
+          <p class="footer-title">Alessandro Sambusida</p>
+          <p class="mb-0">Sergnano (CR) &bull; Production Management &amp; Business AI</p>
+        </div>
+        <div class="col-md-6 d-flex md-justify-content-end">
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/alessandro-sambusida-262b69269/" target="_blank" rel="noopener noreferrer" aria-label="Visita il mio profilo LinkedIn">LinkedIn</a></li>
+            <li><a href="mailto:alessandro.sambusida@outlook.it" aria-label="Inviami una email diretta">alessandro.sambusida@outlook.it</a></li>
+            <li><a href="cv.html">Curriculum Vitae</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">&copy; 2026 Alessandro Sambusida. Tutti i diritti riservati.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

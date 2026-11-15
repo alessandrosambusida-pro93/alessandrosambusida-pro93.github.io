@@ -851,3 +851,154 @@ label:focus-visible {
 }
 
 
+
+// ==========================================================================
+// Pagina Contattami: Card recapiti e form accessibile senza JavaScript
+// ==========================================================================
+.contact-info-card {
+  background-color: $color-dark-primary;
+  color: #ffffff;
+  border-radius: $radius-lg;
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4px solid $color-accent;
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+  }
+
+  .contact-intro {
+    color: #cbd5e1;
+    font-size: 0.96rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .contact-channels {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+
+    li {
+      background-color: $color-dark-secondary;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: $radius-md;
+      padding: 1rem 1.15rem;
+    }
+
+    .channel-label {
+      display: block;
+      font-family: $font-mono;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: $color-accent-light;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    a,
+    span.channel-value {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: $color-accent-light;
+      text-decoration: underline;
+    }
+  }
+
+  .contact-availability {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 1.15rem;
+    margin-bottom: 0;
+  }
+}
+
+.contact-form-card {
+  background-color: #ffffff;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 2rem;
+  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.1);
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-subtitle {
+    color: $color-text-muted;
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+  }
+}
+
+.form-label-tech {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: $color-dark-primary;
+  margin-bottom: 0.45rem;
+
+  .required-mark {
+    color: $color-accent;
+    font-weight: 700;
+  }
+}
+
+.form-control-tech {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  font-family: $font-sans;
+  font-size: 0.98rem;
+  color: $color-text-main;
+  background-color: $color-bg-subtle;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0.5rem;
+  transition: $transition-base;
+
+  &:focus {
+    background-color: #ffffff;
+    border-color: $color-accent;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+  }
+}
+
+.form-privacy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: $color-text-muted;
+
+  input[type='checkbox'] {
+    margin-top: 0.25rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: $color-dark-primary;
+    flex-shrink: 0;
+  }
+}
+
+.form-helper-note {
+  font-size: 0.84rem;
+  color: $color-text-muted;
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
