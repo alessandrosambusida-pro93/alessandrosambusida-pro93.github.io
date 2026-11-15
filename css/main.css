@@ -1,0 +1,494 @@
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+label:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: #0f172a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+}
+.site-header .navbar-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+.site-header .brand-logo {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.site-header .brand-logo .brand-badge {
+  background-color: #0284c7;
+  color: #ffffff;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.4rem;
+}
+.site-header .brand-logo:hover {
+  color: #38bdf8;
+}
+.site-header .menu-toggle-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.site-header .menu-toggle-btn {
+  display: none;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.site-header .menu-toggle-btn:hover {
+  background-color: #1e293b;
+}
+.site-header .nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+.site-header .nav-links a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.5rem;
+  transition: all 0.25s ease;
+}
+.site-header .nav-links a:hover, .site-header .nav-links a.active {
+  color: #ffffff;
+  background-color: #1e293b;
+}
+.site-header .nav-links a.active {
+  border-bottom: 2px solid #38bdf8;
+}
+@media (max-width: 767.98px) {
+  .site-header .menu-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .site-header .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding-top: 0.85rem;
+    margin-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    gap: 0.35rem;
+  }
+  .site-header .menu-toggle-checkbox:checked ~ .nav-links {
+    display: flex;
+  }
+}
+
+.hero-section {
+  padding: 4.5rem 0 4rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.hero-section .tech-kicker {
+  display: inline-block;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0284c7;
+  background-color: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  padding: 0.35rem 0.85rem;
+  border-radius: 2rem;
+  margin-bottom: 1.25rem;
+}
+.hero-section .hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+.hero-section .hero-lead {
+  font-size: 1.125rem;
+  color: #475569;
+  margin-bottom: 2rem;
+  max-width: 62ch;
+}
+.hero-section .profile-frame {
+  background-color: #0f172a;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.22);
+  max-width: 340px;
+  margin: 0 auto;
+}
+.hero-section .profile-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: calc(1rem - 0.25rem);
+  object-fit: cover;
+}
+
+.btn-tech-primary {
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 2px solid #0f172a;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s ease;
+}
+.btn-tech-primary:hover {
+  background-color: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-tech-outline {
+  background-color: transparent;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s ease;
+}
+.btn-tech-outline:hover {
+  background-color: #0f172a;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.section-block {
+  padding: 4.5rem 0;
+}
+.section-block.section-subtle {
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.section-heading {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  color: #475569;
+  font-size: 1.05rem;
+  margin-bottom: 2.75rem;
+  max-width: 65ch;
+}
+
+.skill-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #0f172a;
+  border-radius: 0.75rem;
+  padding: 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+}
+.skill-card:hover {
+  border-top-color: #0284c7;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+  transform: translateY(-3px);
+}
+.skill-card .card-tag {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0284c7;
+  margin-bottom: 0.65rem;
+  display: block;
+}
+.skill-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.85rem;
+}
+.skill-card p {
+  color: #475569;
+  margin-bottom: 1.25rem;
+  font-size: 0.98rem;
+}
+.skill-card .tech-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.skill-card .tech-list li {
+  background-color: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+}
+
+.metrics-banner {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 1rem;
+  padding: 2.5rem 2rem;
+}
+.metrics-banner .metric-item {
+  text-align: center;
+  padding: 0.75rem;
+}
+.metrics-banner .metric-item .metric-value {
+  display: block;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 0.35rem;
+}
+.metrics-banner .metric-item .metric-label {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.site-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  padding: 3rem 0 2rem;
+  margin-top: auto;
+}
+.site-footer .footer-title {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+.site-footer .footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.site-footer .footer-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+.site-footer .footer-links a:hover {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+.site-footer .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  font-size: 0.88rem;
+  color: #94a3b8;
+}
+
+.page-header {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 3.75rem 0 3.25rem;
+  border-bottom: 4px solid #0284c7;
+}
+.page-header .page-kicker {
+  display: inline-block;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #38bdf8;
+  margin-bottom: 0.75rem;
+}
+.page-header .page-title {
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.page-header .page-description {
+  color: #cbd5e1;
+  font-size: 1.08rem;
+  max-width: 65ch;
+  margin-bottom: 0;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+.project-card:hover {
+  border-color: #0f172a;
+  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.16);
+  transform: translateY(-4px);
+}
+.project-card .project-visual {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 3px solid #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.project-card .project-visual .project-code {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.4rem;
+}
+.project-card .project-visual .project-domain {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.project-card .project-visual img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.project-card .project-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.project-card .project-body h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+  line-height: 1.35;
+}
+.project-card .project-body p {
+  color: #475569;
+  font-size: 0.96rem;
+  margin-bottom: 1.35rem;
+}
+.project-card .project-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.project-card .project-meta li {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1e293b;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+}
+.project-card .project-footer {
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.project-card .project-footer .project-outcome {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+.project-card .project-footer .project-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0284c7;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.25s ease;
+}
+.project-card .project-footer .project-link:hover {
+  color: #0f172a;
+  text-decoration: underline;
+}
+
+/*# sourceMappingURL=main.css.map */

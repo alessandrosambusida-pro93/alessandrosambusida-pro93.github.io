@@ -1,0 +1,600 @@
+// ==========================================================================
+// Le mie variabili di design: palette scura tecnologica su sfondo bianco
+// ==========================================================================
+$color-bg-page: #ffffff;
+$color-bg-subtle: #f8fafc;
+$color-dark-primary: #0f172a;
+$color-dark-secondary: #1e293b;
+$color-accent: #0284c7;
+$color-accent-light: #38bdf8;
+$color-text-main: #0f172a;
+$color-text-muted: #475569;
+$color-border: #e2e8f0;
+
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$transition-base: all 0.25s ease;
+
+// ==========================================================================
+// Reset e impostazioni generali di accessibilità
+// ==========================================================================
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: $font-sans;
+  background-color: $color-bg-page;
+  color: $color-text-main;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Evidenzio chiaramente gli elementi selezionati tramite tastiera
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+label:focus-visible {
+  outline: 3px solid $color-accent;
+  outline-offset: 3px;
+}
+
+// ==========================================================================
+// Navigazione principale Sticky
+// ==========================================================================
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: $color-dark-primary;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+
+  .navbar-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 0;
+  }
+
+  .brand-logo {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    .brand-badge {
+      background-color: $color-accent;
+      color: #ffffff;
+      font-family: $font-mono;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 0.4rem;
+    }
+
+    &:hover {
+      color: $color-accent-light;
+    }
+  }
+
+  // Checkbox nascosta per gestire l'apertura del menu mobile in CSS
+  .menu-toggle-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .menu-toggle-btn {
+    display: none;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      background-color: $color-dark-secondary;
+    }
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+
+    a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.5rem;
+      transition: $transition-base;
+
+      &:hover,
+      &.active {
+        color: #ffffff;
+        background-color: $color-dark-secondary;
+      }
+
+      &.active {
+        border-bottom: 2px solid $color-accent-light;
+      }
+    }
+  }
+
+  // Adattamento responsive per smartphone e tablet piccoli
+  @media (max-width: 767.98px) {
+    .menu-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      padding-top: 0.85rem;
+      margin-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 0.35rem;
+    }
+
+    .menu-toggle-checkbox:checked ~ .nav-links {
+      display: flex;
+    }
+  }
+}
+
+// ==========================================================================
+// Sezione Hero
+// ==========================================================================
+.hero-section {
+  padding: 4.5rem 0 4rem;
+  background-color: $color-bg-page;
+  border-bottom: 1px solid $color-border;
+
+  .tech-kicker {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-accent;
+    background-color: rgba(2, 132, 199, 0.08);
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    padding: 0.35rem 0.85rem;
+    border-radius: 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: $color-dark-primary;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-lead {
+    font-size: 1.125rem;
+    color: $color-text-muted;
+    margin-bottom: 2rem;
+    max-width: 62ch;
+  }
+
+  .profile-frame {
+    background-color: $color-dark-primary;
+    padding: 0.75rem;
+    border-radius: $radius-lg;
+    box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.22);
+    max-width: 340px;
+    margin: 0 auto;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: calc(#{$radius-lg} - 0.25rem);
+      object-fit: cover;
+    }
+  }
+}
+
+// ==========================================================================
+// Pulsanti personalizzati coerenti con la palette
+// ==========================================================================
+.btn-tech-primary {
+  background-color: $color-dark-primary;
+  color: #ffffff;
+  border: 2px solid $color-dark-primary;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: $color-dark-secondary;
+    border-color: $color-dark-secondary;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+.btn-tech-outline {
+  background-color: transparent;
+  color: $color-dark-primary;
+  border: 2px solid $color-dark-primary;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: $transition-base;
+
+  &:hover {
+    background-color: $color-dark-primary;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+// ==========================================================================
+// Sezioni contenuti e Card competenze
+// ==========================================================================
+.section-block {
+  padding: 4.5rem 0;
+
+  &.section-subtle {
+    background-color: $color-bg-subtle;
+    border-top: 1px solid $color-border;
+    border-bottom: 1px solid $color-border;
+  }
+}
+
+.section-heading {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 700;
+  color: $color-dark-primary;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  color: $color-text-muted;
+  font-size: 1.05rem;
+  margin-bottom: 2.75rem;
+  max-width: 65ch;
+}
+
+.skill-card {
+  background-color: #ffffff;
+  border: 1px solid $color-border;
+  border-top: 4px solid $color-dark-primary;
+  border-radius: $radius-md;
+  padding: 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: $transition-base;
+
+  &:hover {
+    border-top-color: $color-accent;
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .card-tag {
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $color-accent;
+    margin-bottom: 0.65rem;
+    display: block;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 0.85rem;
+  }
+
+  p {
+    color: $color-text-muted;
+    margin-bottom: 1.25rem;
+    font-size: 0.98rem;
+  }
+
+  .tech-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+
+    li {
+      background-color: $color-bg-subtle;
+      color: $color-dark-secondary;
+      border: 1px solid $color-border;
+      font-family: $font-mono;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.35rem;
+    }
+  }
+}
+
+// ==========================================================================
+// Banner scuro di evidenza numerica
+// ==========================================================================
+.metrics-banner {
+  background-color: $color-dark-primary;
+  color: #ffffff;
+  border-radius: $radius-lg;
+  padding: 2.5rem 2rem;
+
+  .metric-item {
+    text-align: center;
+    padding: 0.75rem;
+
+    .metric-value {
+      display: block;
+      font-family: $font-mono;
+      font-size: 2rem;
+      font-weight: 700;
+      color: $color-accent-light;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-label {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// ==========================================================================
+// Footer globale
+// ==========================================================================
+.site-footer {
+  background-color: $color-dark-primary;
+  color: #cbd5e1;
+  padding: 3rem 0 2rem;
+  margin-top: auto;
+
+  .footer-title {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+
+    a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: $transition-base;
+
+      &:hover {
+        color: $color-accent-light;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    font-size: 0.88rem;
+    color: #94a3b8;
+  }
+}
+
+
+
+// ==========================================================================
+// Pagina Progetti: Layout con CSS Grid e Flexbox
+// ==========================================================================
+.page-header {
+  background-color: $color-dark-primary;
+  color: #ffffff;
+  padding: 3.75rem 0 3.25rem;
+  border-bottom: 4px solid $color-accent;
+
+  .page-kicker {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-accent-light;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-title {
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .page-description {
+    color: #cbd5e1;
+    font-size: 1.08rem;
+    max-width: 65ch;
+    margin-bottom: 0;
+  }
+}
+
+// Griglia principale dei progetti realizzata con CSS Grid
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+// Singola scheda progetto strutturata internamente con Flexbox
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: $color-dark-primary;
+    box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.16);
+    transform: translateY(-4px);
+  }
+
+  .project-visual {
+    background: linear-gradient(135deg, $color-dark-primary 0%, $color-dark-secondary 100%);
+    color: #ffffff;
+    padding: 1.5rem 1.75rem;
+    border-bottom: 3px solid $color-accent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    .project-code {
+      font-family: $font-mono;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: $color-accent-light;
+      background-color: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.4rem;
+    }
+
+    .project-domain {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    // Se inserisco un'immagine esportata da Canva dentro .project-visual
+    img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .project-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: $color-dark-primary;
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    p {
+      color: $color-text-muted;
+      font-size: 0.96rem;
+      margin-bottom: 1.35rem;
+    }
+  }
+
+  // Elenco tecnologie allineato con Flexbox
+  .project-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+
+    li {
+      font-family: $font-mono;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: $color-dark-secondary;
+      background-color: $color-bg-subtle;
+      border: 1px solid $color-border;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.35rem;
+    }
+  }
+
+  // Piede della card allineato in basso tramite Flexbox
+  .project-footer {
+    margin-top: auto;
+    padding-top: 1.15rem;
+    border-top: 1px solid $color-border;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    .project-outcome {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $color-dark-primary;
+    }
+
+    .project-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: $color-accent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: $transition-base;
+
+      &:hover {
+        color: $color-dark-primary;
+        text-decoration: underline;
+      }
+    }
+  }
+}

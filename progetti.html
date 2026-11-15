@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="I progetti di Alessandro Sambusida in Machine Learning avanzato, Business AI, Data Visualization e sviluppo web.">
+  <title>Progetti | Alessandro Sambusida</title>
+
+  <!-- La mia favicon -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Font Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Il mio foglio di stile compilato da Sass -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Barra di navigazione sticky -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar-wrapper" aria-label="Navigazione principale">
+        <a href="index.html" class="brand-logo" aria-label="Torna alla pagina iniziale di Alessandro Sambusida">
+          <span class="brand-badge">AS</span>
+          <span>Alessandro Sambusida</span>
+        </a>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" aria-label="Apri o chiudi il menu di navigazione">
+        <label for="menu-toggle" class="menu-toggle-btn">Menu</label>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="progetti.html" class="active" aria-current="page">Progetti</a></li>
+          <li><a href="cv.html">Curriculum Vitae</a></li>
+          <li><a href="contattami.html">Contattami</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intestazione pagina Progetti -->
+    <section class="page-header" aria-labelledby="projects-page-title">
+      <div class="container">
+        <span class="page-kicker">PORTFOLIO &amp; CASE STUDY</span>
+        <h1 id="projects-page-title" class="page-title">I miei progetti</h1>
+        <p class="page-description">
+          Una raccolta dei progetti che ho sviluppato integrando analisi quantitativa, algoritmi di Machine Learning avanzato, Business Intelligence e sviluppo front-end.
+        </p>
+      </div>
+    </section>
+
+    <!-- Griglia progetti implementata con CSS Grid e Flexbox -->
+    <section class="section-block" aria-label="Elenco dei progetti realizzati">
+      <div class="container">
+        <div class="projects-grid">
+
+          <!-- Progetto 1 -->
+          <article class="project-card">
+            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Advanced Analytics e Predictive Modeling">
+              <span class="project-code">PRJ-01</span>
+              <span class="project-domain">Advanced Analytics</span>
+            </div>
+            <div class="project-body">
+              <h2>Analisi Predittiva delle Vendite Retail</h2>
+              <p>
+                Ho sviluppato una pipeline completa di analisi e previsione su dati di vendita della grande distribuzione, confrontando modelli lineari regolarizzati e algoritmi ensemble con validazione incrociata K-Fold.
+              </p>
+              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+                <li>Python</li>
+                <li>XGBoost</li>
+                <li>LassoCV</li>
+                <li>K-Fold CV</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-outcome">Focus: Ottimizzazione KPI</span>
+                <a href="contattami.html" class="project-link" aria-label="Richiedi la presentazione Canva del progetto Analisi Predittiva delle Vendite">Dettagli &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Progetto 2 -->
+          <article class="project-card">
+            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Regressione Avanzata e Tuning">
+              <span class="project-code">PRJ-02</span>
+              <span class="project-domain">Machine Learning</span>
+            </div>
+            <div class="project-body">
+              <h2>Modelli di Regressione e Ottimizzazione Iperparametri</h2>
+              <p>
+                Ho confrontato pipeline polinomiali LassoCV e Random Forest Regressor con ricerca sistematica tramite GridSearchCV per massimizzare la capacità predittiva e ridurre l'errore di generalizzazione.
+              </p>
+              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+                <li>Scikit-Learn</li>
+                <li>Random Forest</li>
+                <li>GridSearchCV</li>
+                <li>Jupyter</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-outcome">Focus: Tuning &amp; Accuratezza</span>
+                <a href="contattami.html" class="project-link" aria-label="Richiedi la presentazione del progetto Modelli di Regressione">Dettagli &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Progetto 3 -->
+          <article class="project-card">
+            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Classificazione Binaria">
+              <span class="project-code">PRJ-03</span>
+              <span class="project-domain">Classification</span>
+            </div>
+            <div class="project-body">
+              <h2>Classificazione Binaria e Feature Engineering</h2>
+              <p>
+                Ho progettato un flusso completo di pulizia dei dati, gestione dei valori mancanti, codifica delle variabili categoriche e valutazione delle metriche di classificazione su dataset storici strutturati.
+              </p>
+              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>Logistic Regression</li>
+                <li>Data Cleaning</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-outcome">Focus: Pipeline Dati</span>
+                <a href="contattami.html" class="project-link" aria-label="Richiedi la presentazione del progetto Classificazione Binaria">Dettagli &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Progetto 4 -->
+          <article class="project-card">
+            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Dashboard Interattiva Tableau">
+              <span class="project-code">PRJ-04</span>
+              <span class="project-domain">Data Visualization</span>
+            </div>
+            <div class="project-body">
+              <h2>Dashboard di Sostenibilità ed Emissioni CO2</h2>
+              <p>
+                Ho progettato una dashboard interattiva e una presentazione strategica per confrontare l'impatto ambientale e le emissioni lungo la filiera alimentare, trasformando dati complessi in insight immediati.
+              </p>
+              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+                <li>Tableau</li>
+                <li>Looker Studio</li>
+                <li>Data Storytelling</li>
+                <li>Canva</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-outcome">Focus: Decision Making</span>
+                <a href="contattami.html" class="project-link" aria-label="Richiedi la presentazione Canva della Dashboard Sostenibilità">Dettagli &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Progetto 5 -->
+          <article class="project-card">
+            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Analisi Database Relazionali SQL">
+              <span class="project-code">PRJ-05</span>
+              <span class="project-domain">Database &amp; SQL</span>
+            </div>
+            <div class="project-body">
+              <h2>Analisi Relazionale e Interrogazioni SQL Avanzate</h2>
+              <p>
+                Ho strutturato query analitiche complesse tramite join multipli, aggregazioni e viste per estrarre indicatori operativi e supportare il controllo di gestione su database relazionali.
+              </p>
+              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+                <li>SQL</li>
+                <li>PostgreSQL</li>
+                <li>PgAdmin</li>
+                <li>KPI Reporting</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-outcome">Focus: Data Extraction</span>
+                <a href="contattami.html" class="project-link" aria-label="Richiedi gli script e la presentazione del progetto SQL">Dettagli &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Progetto 6 -->
+          <article class="project-card">
+            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Sviluppo Web HTML e CSS">
+              <span class="project-code">PRJ-06</span>
+              <span class="project-domain">Front-End Web</span>
+            </div>
+            <div class="project-body">
+              <h2>Landing Page Responsive e Portfolio Professionale</h2>
+              <p>
+                Ho realizzato interfacce web semantiche e accessibili applicando architettura modulare con Sass, layout adattivi basati su CSS Grid e Flexbox e ottimizzazione cross-device.
+              </p>
+              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+                <li>HTML5</li>
+                <li>Sass / CSS3</li>
+                <li>Bootstrap 5</li>
+                <li>Git</li>
+              </ul>
+              <div class="project-footer">
+                <span class="project-outcome">Focus: UX &amp; Accessibilità</span>
+                <a href="index.html" class="project-link" aria-label="Torna alla Home per esplorare l'architettura del sito">Esplora &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer globale -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center justify-content-between g-3">
+        <div class="col-md-6">
+          <p class="footer-title">Alessandro Sambusida</p>
+          <p class="mb-0">Casale Cremasco (CR) &bull; Production Management &amp; Business AI</p>
+        </div>
+        <div class="col-md-6 d-flex md-justify-content-end">
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/alessandro-sambusida-262b69269/" target="_blank" rel="noopener noreferrer" aria-label="Visita il mio profilo LinkedIn">LinkedIn</a></li>
+            <li><a href="mailto:alessandro.sambusida@outlook.it" aria-label="Inviami una email diretta">alessandro.sambusida@outlook.it</a></li>
+            <li><a href="cv.html">Curriculum Vitae</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">&copy; 2026 Alessandro Sambusida. Tutti i diritti riservati.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
