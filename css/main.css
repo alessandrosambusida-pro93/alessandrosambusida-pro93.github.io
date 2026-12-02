@@ -127,6 +127,9 @@ label:focus-visible {
     align-items: center;
     gap: 0.4rem;
   }
+  .site-header nav {
+    width: 100%;
+  }
   .site-header .nav-links {
     display: none;
     flex-direction: column;
@@ -137,7 +140,7 @@ label:focus-visible {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     gap: 0.35rem;
   }
-  .site-header .menu-toggle-checkbox:checked ~ .nav-links {
+  .site-header .menu-toggle-checkbox:checked ~ nav .nav-links {
     display: flex;
   }
 }
