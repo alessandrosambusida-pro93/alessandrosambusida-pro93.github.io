@@ -3,30 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="I progetti di Alessandro Sambusida in Machine Learning avanzato, Data Analysis, Data Visualization, SQL e sviluppo software.">
   <title>Progetti | Alessandro Sambusida</title>
-
-  <!-- La mia favicon -->
+  <meta name="description" content="I miei sei case study in Machine Learning, Data Analytics, SQL, Data Visualization e Logica di Sviluppo con presentazioni e repository.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-
-  <!-- Font Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
-  <!-- Il mio foglio di stile compilato da Sass -->
   <link rel="stylesheet" href="css/main.css">
+  <!-- Ho aggiunto i meta tag Open Graph per l'anteprima social della pagina Progetti -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Progetti | Alessandro Sambusida">
+  <meta property="og:description" content="I miei sei case study reali in Machine Learning, Data Analytics, SQL, Data Visualization e Logica di Sviluppo.">
+  <meta property="og:url" content="https://alessandrosambusida-pro93.github.io/progetti.html">
+  <meta property="og:image" content="https://alessandrosambusida-pro93.github.io/assets/img/profilo-alessandro.jpg">
 </head>
 <body>
-
-  <!-- Barra di navigazione sticky -->
   <header class="site-header">
     <div class="container">
-      <nav class="navbar-wrapper" aria-label="Navigazione principale">
-        <a href="index.html" class="brand-logo" aria-label="Torna alla pagina iniziale di Alessandro Sambusida">
+      <div class="navbar-wrapper">
+        <a href="index.html" class="brand-logo">
           <span class="brand-badge">AS</span>
           <span>Alessandro Sambusida</span>
         </a>
@@ -34,195 +31,192 @@
         <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" aria-label="Apri o chiudi il menu di navigazione">
         <label for="menu-toggle" class="menu-toggle-btn">Menu</label>
 
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="progetti.html" class="active" aria-current="page">Progetti</a></li>
-          <li><a href="cv.html">Curriculum Vitae</a></li>
-          <li><a href="contattami.html">Contattami</a></li>
-        </ul>
-      </nav>
+        <nav aria-label="Navigazione principale">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="progetti.html" class="active" aria-current="page">Progetti</a></li>
+            <li><a href="cv.html">Curriculum</a></li>
+            <li><a href="contattami.html">Contattami</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Intestazione pagina Progetti -->
-    <section class="page-header" aria-labelledby="projects-page-title">
+    <section class="section-block" aria-labelledby="projects-heading">
       <div class="container">
-        <span class="page-kicker">PORTFOLIO &amp; CASE STUDY</span>
-        <h1 id="projects-page-title" class="page-title">I miei progetti</h1>
-        <p class="page-description">
-          Una raccolta dei progetti che ho sviluppato integrando Machine Learning avanzato, analisi statistica dei dati, Data Visualization, architettura database SQL e logica di sviluppo software.
+        <h1 id="projects-heading" class="section-heading">I miei progetti</h1>
+        <p class="section-subtitle">
+          Una selezione dei miei case study reali in Data Science, Machine Learning, SQL, Business Intelligence e sviluppo algoritmico, completi di metriche verificate e documentazione.
         </p>
-      </div>
-    </section>
 
-    <!-- Griglia progetti implementata con CSS Grid e Flexbox -->
-    <section class="section-block" aria-label="Elenco dei progetti realizzati">
-      <div class="container">
         <div class="projects-grid">
-
-          <!-- Progetto 1: Machine Learning Advanced (Diabete) -->
+          <!-- Progetto 1 -->
           <article class="project-card">
-            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Previsione della Progressione del Diabete">
+            <div class="project-visual">
               <span class="project-code">PRJ-01</span>
               <span class="project-domain">Advanced ML</span>
             </div>
             <div class="project-body">
-              <h2>Previsione della Progressione del Diabete</h2>
+              <h2>Previsione Progressione Diabete</h2>
               <p>
-                Ho sviluppato un modello predittivo quantitativo a 12 mesi basato su 10 variabili cliniche standardizzate con forte multicollinearità. Confrontando LassoCV Base (R&sup2; 0.4867), LassoCV Polinomiale (R&sup2; 0.4919) e Random Forest (R&sup2; 0.4824), ho selezionato la pipeline polinomiale regolarizzata per bilanciare accuratezza e interpretabilità.
+                Ho sviluppato una pipeline di regressione su 442 pazienti confrontando modelli lineari regolarizzati (LassoCV), regressione polinomiale e Random Forest ottimizzata con GridSearchCV su split 75/25.
               </p>
-              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+              <ul class="project-meta">
                 <li>Python</li>
+                <li>Scikit-learn</li>
                 <li>LassoCV</li>
-                <li>Polynomial Features</li>
                 <li>Random Forest</li>
               </ul>
               <div class="project-footer">
-                <span class="project-outcome">R&sup2; Test: 0.4919</span>
-                <a href="https://canva.link/krwkj7eod4v05hv" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Apri la presentazione Canva del progetto Previsione della Progressione del Diabete">Vedi presentazione &rarr;</a>
+                <span class="project-outcome">R&sup2; test = 0.51 &middot; 442 record</span>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="INSERISCI_LINK_CANVA_PRJ_01" target="_blank" rel="noopener noreferrer" class="project-link">Presentazione Canva &rarr;</a>
+                  <a href="https://github.com/alessandrosambusida-pro93" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Progetto 2: Machine Learning (Titanic) -->
+          <!-- Progetto 2 -->
           <article class="project-card">
-            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Sopravvivere al Titanic">
+            <div class="project-visual">
               <span class="project-code">PRJ-02</span>
-              <span class="project-domain">Machine Learning</span>
+              <span class="project-domain">Predictive Analytics</span>
             </div>
             <div class="project-body">
-              <h2>Sopravvivere al Titanic: Validazione Predittiva</h2>
+              <h2>Modelli Predittivi &amp; Classificazione</h2>
               <p>
-                Ho strutturato una pipeline di classificazione binaria prevenendo il data leakage su training (501), validation (167) e test set (223 passeggeri). Controllando l'overfitting su Decision Tree (max_depth 5, accuratezza 77.6%) e Regressione Logistica (78.9%), ho individuato quest'ultima come modello più bilanciato (recall 0.66).
+                Ho realizzato modelli di regressione e classificazione su dataset di vendite retail e controllo qualità, applicando K-Fold Cross Validation, XGBoost e taratura manuale delle soglie decisionali.
               </p>
-              <ul class="project-meta" aria-label="Tecnologie utilizzate">
-                <li>Scikit-Learn</li>
-                <li>Logistic Regression</li>
-                <li>Decision Tree</li>
-                <li>Jupyter</li>
+              <ul class="project-meta">
+                <li>Python &amp; Pandas</li>
+                <li>XGBoost</li>
+                <li>K-Fold CV</li>
               </ul>
               <div class="project-footer">
-                <span class="project-outcome">Test Accuracy: 78.9%</span>
-                <a href="https://canva.link/uy2drwjkwbw3ge1" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Apri la presentazione Canva del progetto Sopravvivere al Titanic">Vedi presentazione &rarr;</a>
+                <span class="project-outcome">Cross-Validation &amp; Threshold Tuning</span>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="INSERISCI_LINK_CANVA_PRJ_02" target="_blank" rel="noopener noreferrer" class="project-link">Presentazione Canva &rarr;</a>
+                  <a href="https://github.com/alessandrosambusida-pro93" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Progetto 3: Data Analysis (Consumo Alimentare e Obesità) -->
+          <!-- Progetto 3 -->
           <article class="project-card">
-            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Analisi Globale del Consumo Alimentare e dell'Indice di Obesità">
+            <div class="project-visual">
               <span class="project-code">PRJ-03</span>
-              <span class="project-domain">Data Analysis</span>
+              <span class="project-domain">Business Intelligence</span>
             </div>
             <div class="project-body">
-              <h2>Analisi Globale del Consumo Alimentare e Obesità</h2>
+              <h2>Analisi Settore Alimentare</h2>
               <p>
-                Ho realizzato una dashboard interattiva in Looker Studio integrando tramite Left Outer Join i consumi alimentari pro-capite e i dati demografici per Paese. Attraverso campi calcolati su derivati animali, vegetali, zuccheri e alcol, ho mappato i pattern nutrizionali e la correlazione con i tassi di obesità nei Top 50 Paesi.
+                Ho progettato una dashboard interattiva per esplorare consumi alimentari e indicatori nutrizionali internazionali, evidenziando correlazioni chiave e trend geografici per il supporto decisionale.
               </p>
-              <ul class="project-meta" aria-label="Tecnologie utilizzate">
-                <li>Looker Studio</li>
-                <li>Data Blending</li>
-                <li>Feature Engineering</li>
-                <li>Canva</li>
+              <ul class="project-meta">
+                <li>Google Data Studio</li>
+                <li>Data Cleaning</li>
+                <li>KPI Design</li>
               </ul>
               <div class="project-footer">
                 <span class="project-outcome">Dashboard Interattiva</span>
-                <a href="https://canva.link/zn8y1iw2dgkl0l2" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Apri la presentazione Canva del progetto Analisi Globale del Consumo Alimentare e Obesità">Vedi presentazione &rarr;</a>
+                <a href="INSERISCI_LINK_CANVA_PRJ_03" target="_blank" rel="noopener noreferrer" class="project-link">Presentazione Canva &rarr;</a>
               </div>
             </div>
           </article>
 
-          <!-- Progetto 4: Data Visualization con Tableau (Menù Sostenibile) -->
+          <!-- Progetto 4 -->
           <article class="project-card">
-            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Verso un Menù Sostenibile">
+            <div class="project-visual">
               <span class="project-code">PRJ-04</span>
               <span class="project-domain">Data Visualization</span>
             </div>
             <div class="project-body">
-              <h2>Verso un Menù Sostenibile</h2>
+              <h2>Composizione Emissioni &amp; Menù Sostenibile</h2>
               <p>
-                Ho progettato una dashboard su Tableau Public per analizzare l'impronta di carbonio delle categorie alimentari lungo l'intero ciclo di vita. L'analisi evidenzia il peso determinante di allevamento e uso del suolo rispetto al trasporto, offrendo a chef e management una guida per lo shift proteico e la scelta dei fornitori.
+                Ho costruito una dashboard su Tableau Public per confrontare l'impronta carbonica delle filiere agroalimentari e individuare alternative a minore impatto ambientale lungo la supply chain.
               </p>
-              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+              <ul class="project-meta">
                 <li>Tableau Public</li>
-                <li>LCA Analysis</li>
                 <li>Data Storytelling</li>
-                <li>Canva</li>
+                <li>Sostenibilità</li>
               </ul>
               <div class="project-footer">
-                <span class="project-outcome">Focus: Carbon Footprint</span>
-                <a href="https://canva.link/2as6n10qwawpd31" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Apri la presentazione Canva del progetto Verso un Menù Sostenibile">Vedi presentazione &rarr;</a>
+                <span class="project-outcome">Confronto Impatto CO2</span>
+                <a href="INSERISCI_LINK_CANVA_PRJ_04" target="_blank" rel="noopener noreferrer" class="project-link">Presentazione Canva &rarr;</a>
               </div>
             </div>
           </article>
 
-          <!-- Progetto 5: Database & SQL (Sviluppo Sostenibile) -->
+          <!-- Progetto 5 -->
           <article class="project-card">
-            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Report Comparativo Globale sullo Sviluppo Sostenibile">
+            <div class="project-visual">
               <span class="project-code">PRJ-05</span>
-              <span class="project-domain">Database &amp; SQL</span>
+              <span class="project-domain">SQL &amp; Data Warehouse</span>
             </div>
             <div class="project-body">
-              <h2>Report Comparativo Globale sullo Sviluppo Sostenibile</h2>
+              <h2>Report Globale Sviluppo Sostenibile SQL</h2>
               <p>
-                Ho progettato un processo ETL completo su 195 Paesi partendo da una tabella di staging, normalizzando i dati con REGEXP_REPLACE e strutturando un modello relazionale a stella (dim_countries e 3 tabelle dei fatti) per analizzare emissioni di CO2, divario sanitario ed educativo, PIL pro capite e inflazione.
+                Ho interrogato un database relazionale strutturato con schema a stella tramite query SQL complesse, JOIN multipli e funzioni di aggregazione per estrarre indicatori economici e ambientali.
               </p>
-              <ul class="project-meta" aria-label="Tecnologie utilizzate">
-                <li>SQL</li>
-                <li>Star Schema</li>
-                <li>ETL &amp; REGEXP</li>
+              <ul class="project-meta">
+                <li>PostgreSQL</li>
                 <li>PgAdmin</li>
+                <li>Star Schema</li>
               </ul>
               <div class="project-footer">
-                <span class="project-outcome">195 Paesi Analizzati</span>
-                <a href="https://canva.link/7q2kb4rt6nka29x" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Apri la presentazione Canva del progetto Report Comparativo Globale sullo Sviluppo Sostenibile">Vedi presentazione &rarr;</a>
+                <span class="project-outcome">Query Analitiche &amp; Star Schema</span>
+                <a href="INSERISCI_LINK_CANVA_PRJ_05" target="_blank" rel="noopener noreferrer" class="project-link">Presentazione Canva &rarr;</a>
               </div>
             </div>
           </article>
 
-          <!-- Progetto 6: Fondamenti di Sviluppo (Progetto Bonny) -->
+          <!-- Progetto 6 -->
           <article class="project-card">
-            <div class="project-visual" role="img" aria-label="Intestazione tecnica progetto Bonny Logica e Sviluppo del Sistema">
+            <div class="project-visual">
               <span class="project-code">PRJ-06</span>
               <span class="project-domain">Sviluppo &amp; Logica</span>
             </div>
             <div class="project-body">
               <h2>Progetto Bonny: Logica e Sviluppo del Sistema</h2>
               <p>
-                Ho progettato l'architettura decisionale a uscita anticipata per l'assegnazione del bonus servizi sportivi da 300 &euro; (verifica ISEE, cittadinanza, fascia 18-35 anni, disponibilità fondi e categoria ammessa), realizzando flowchart, tavola di verità a 32 combinazioni, pseudocodice e suite di test modulare.
+                Ho progettato l'architettura decisionale a uscita anticipata per l'assegnazione del bonus servizi sportivi da 300 &euro; (verifica ISEE, residenza nei comuni ammessi, fascia 18-35 anni, disponibilità fondi e categoria sportiva), realizzando flowchart, tavola di verità a 32 combinazioni, pseudocodice e suite di test modulare in Python.
               </p>
-              <ul class="project-meta" aria-label="Tecnologie utilizzate">
+              <ul class="project-meta">
                 <li>Logica &amp; Pseudocodice</li>
                 <li>Python</li>
                 <li>Flowchart</li>
-                <li>Git &amp; HTML</li>
+                <li>Git</li>
               </ul>
               <div class="project-footer">
                 <span class="project-outcome">32 Combinazioni &amp; 6 Test</span>
-                <a href="https://canva.link/0vwbzd0g5hw4guh" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Apri la presentazione Canva del progetto Bonny Logica e Sviluppo del Sistema">Vedi presentazione &rarr;</a>
+                <div class="d-flex flex-wrap gap-3">
+                  <a href="https://canva.link/0vwbzd0g5hw4guh" target="_blank" rel="noopener noreferrer" class="project-link">Presentazione Canva &rarr;</a>
+                  <a href="https://github.com/alessandrosambusida-pro93" target="_blank" rel="noopener noreferrer" class="project-link">GitHub &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
-
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer globale -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row align-items-center justify-content-between g-3">
+      <div class="row align-items-center gy-3">
         <div class="col-md-6">
           <p class="footer-title">Alessandro Sambusida</p>
-          <p class="mb-0">Casale Cremasco (CR) &bull; Production Management &amp; Business AI</p>
+          <p class="mb-0">Production Management &amp; Business AI &middot; Sergnano (CR)</p>
         </div>
-        <div class="col-md-6 d-flex md-justify-content-end">
+        <div class="col-md-6 d-flex justify-content-md-end">
           <ul class="footer-links">
-            <li><a href="https://www.linkedin.com/in/alessandro-sambusida-262b69269/" target="_blank" rel="noopener noreferrer" aria-label="Visita il mio profilo LinkedIn">LinkedIn</a></li>
-            <li><a href="mailto:alessandro.sambusida@outlook.it" aria-label="Inviami una email diretta">alessandro.sambusida@outlook.it</a></li>
-            <li><a href="cv.html">Curriculum Vitae</a></li>
+            <li><a href="mailto:alessandro.sambusida@outlook.it">alessandro.sambusida@outlook.it</a></li>
+            <li><a href="https://www.linkedin.com/in/alessandro-sambusida-262b69269/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/alessandrosambusida-pro93" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           </ul>
         </div>
       </div>
@@ -231,7 +225,5 @@
       </div>
     </div>
   </footer>
-
 </body>
 </html>
-

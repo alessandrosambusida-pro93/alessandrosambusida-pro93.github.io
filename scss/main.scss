@@ -2,28 +2,77 @@
 // Le mie variabili di design: palette scura tecnologica su sfondo bianco
 // ==========================================================================
 $color-bg-page: #ffffff;
+$color-white: #ffffff;
 $color-bg-subtle: #f8fafc;
 $color-dark-primary: #0f172a;
 $color-dark-secondary: #1e293b;
 $color-accent: #0284c7;
+$color-accent-hover: #0369a1;
 $color-accent-light: #38bdf8;
-$color-text-main: #0f172a;
+$color-text-main: $color-dark-primary;
 $color-text-muted: #475569;
+$color-text-light: #cbd5e1;
+$color-text-subtle-light: #94a3b8;
 $color-border: #e2e8f0;
+$color-border-strong: #cbd5e1;
 
 $font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 $font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
+$radius-sm: 0.4rem;
 $radius-md: 0.75rem;
 $radius-lg: 1rem;
-$transition-base: all 0.25s ease;
+$radius-pill: 9999px;
+
+$bp-mobile: 767.98px;
+$transition-duration: 0.25s;
+$transition-timing: ease;
+
+// Misure calcolate per la timeline del Curriculum Vitae
+$timeline-padding-left: 1.75rem;
+$timeline-dot-size: 0.85rem;
+$timeline-border-width: 2px;
+$timeline-dot-left: calc(-#{$timeline-padding-left} - (#{$timeline-dot-size} / 2) - (#{$timeline-border-width} / 2));
+
+// ==========================================================================
+// Mixin e placeholder condivisi
+// ==========================================================================
+@mixin button-base {
+  padding: 0.75rem 1.5rem;
+  font-family: $font-sans;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  border-radius: 0.5rem;
+  border: 2px solid $color-dark-primary;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background-color $transition-duration $transition-timing,
+              color $transition-duration $transition-timing,
+              border-color $transition-duration $transition-timing,
+              transform $transition-duration $transition-timing;
+}
+
+%chip {
+  background-color: $color-bg-subtle;
+  color: $color-dark-secondary;
+  border: 1px solid $color-border;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+}
 
 // ==========================================================================
 // Reset e impostazioni generali di accessibilità
 // ==========================================================================
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 100%;
 }
 
 body {
@@ -33,13 +82,20 @@ body {
   line-height: 1.7;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 // Evidenzio chiaramente gli elementi selezionati tramite tastiera
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
 label:focus-visible {
   outline: 3px solid $color-accent;
@@ -47,15 +103,15 @@ label:focus-visible {
 }
 
 // ==========================================================================
-// Navigazione principale Sticky
+// Navigazione principale Sticky (funzionante anche su mobile senza JS)
 // ==========================================================================
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1030;
   background-color: $color-dark-primary;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.15);
+  border-bottom: 1px solid rgba($color-white, 0.1);
+  box-shadow: 0 4px 20px rgba($color-dark-primary, 0.15);
 
   .navbar-wrapper {
     display: flex;
@@ -66,7 +122,7 @@ label:focus-visible {
   }
 
   .brand-logo {
-    color: #ffffff;
+    color: $color-white;
     font-weight: 700;
     font-size: 1.15rem;
     text-decoration: none;
@@ -74,14 +130,15 @@ label:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    transition: color $transition-duration $transition-timing;
 
     .brand-badge {
       background-color: $color-accent;
-      color: #ffffff;
+      color: $color-white;
       font-family: $font-mono;
       font-size: 0.85rem;
       padding: 0.25rem 0.55rem;
-      border-radius: 0.4rem;
+      border-radius: $radius-sm;
     }
 
     &:hover {
@@ -89,7 +146,7 @@ label:focus-visible {
     }
   }
 
-  // Checkbox nascosta per gestire l'apertura del menu mobile in CSS
+  // Checkbox nascosta per gestire l'apertura del menu mobile in puro CSS
   .menu-toggle-checkbox {
     position: absolute;
     opacity: 0;
@@ -98,14 +155,15 @@ label:focus-visible {
 
   .menu-toggle-btn {
     display: none;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: $color-white;
+    border: 1px solid rgba($color-white, 0.25);
     border-radius: 0.45rem;
     padding: 0.4rem 0.75rem;
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     user-select: none;
+    transition: background-color $transition-duration $transition-timing;
 
     &:hover {
       background-color: $color-dark-secondary;
@@ -122,17 +180,18 @@ label:focus-visible {
 
     a {
       display: block;
-      color: #cbd5e1;
+      color: $color-text-light;
       text-decoration: none;
       font-weight: 500;
       font-size: 0.95rem;
       padding: 0.5rem 0.95rem;
       border-radius: 0.5rem;
-      transition: $transition-base;
+      transition: background-color $transition-duration $transition-timing,
+                  color $transition-duration $transition-timing;
 
       &:hover,
       &.active {
-        color: #ffffff;
+        color: $color-white;
         background-color: $color-dark-secondary;
       }
 
@@ -143,7 +202,7 @@ label:focus-visible {
   }
 
   // Adattamento responsive per smartphone e tablet piccoli
-  @media (max-width: 767.98px) {
+  @media (max-width: $bp-mobile) {
     .menu-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -157,7 +216,7 @@ label:focus-visible {
       width: 100%;
       padding-top: 0.85rem;
       margin-top: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba($color-white, 0.12);
       gap: 0.35rem;
     }
 
@@ -181,8 +240,8 @@ label:focus-visible {
     font-size: 0.85rem;
     font-weight: 600;
     color: $color-accent;
-    background-color: rgba(2, 132, 199, 0.08);
-    border: 1px solid rgba(2, 132, 199, 0.2);
+    background-color: rgba($color-accent, 0.08);
+    border: 1px solid rgba($color-accent, 0.2);
     padding: 0.35rem 0.85rem;
     border-radius: 2rem;
     margin-bottom: 1.25rem;
@@ -208,7 +267,7 @@ label:focus-visible {
     background-color: $color-dark-primary;
     padding: 0.75rem;
     border-radius: $radius-lg;
-    box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 20px 35px -10px rgba($color-dark-primary, 0.22);
     max-width: 340px;
     margin: 0 auto;
 
@@ -226,38 +285,26 @@ label:focus-visible {
 // Pulsanti personalizzati coerenti con la palette
 // ==========================================================================
 .btn-tech-primary {
+  @include button-base;
   background-color: $color-dark-primary;
-  color: #ffffff;
-  border: 2px solid $color-dark-primary;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  text-decoration: none;
-  display: inline-block;
-  transition: $transition-base;
+  color: $color-white;
 
   &:hover {
     background-color: $color-dark-secondary;
     border-color: $color-dark-secondary;
-    color: #ffffff;
+    color: $color-white;
     transform: translateY(-2px);
   }
 }
 
 .btn-tech-outline {
+  @include button-base;
   background-color: transparent;
   color: $color-dark-primary;
-  border: 2px solid $color-dark-primary;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  text-decoration: none;
-  display: inline-block;
-  transition: $transition-base;
 
   &:hover {
     background-color: $color-dark-primary;
-    color: #ffffff;
+    color: $color-white;
     transform: translateY(-2px);
   }
 }
@@ -291,7 +338,7 @@ label:focus-visible {
 }
 
 .skill-card {
-  background-color: #ffffff;
+  background-color: $color-white;
   border: 1px solid $color-border;
   border-top: 4px solid $color-dark-primary;
   border-radius: $radius-md;
@@ -300,11 +347,13 @@ label:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: $transition-base;
+  transition: border-color $transition-duration $transition-timing,
+              box-shadow $transition-duration $transition-timing,
+              transform $transition-duration $transition-timing;
 
   &:hover {
     border-top-color: $color-accent;
-    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 12px 24px -8px rgba($color-dark-primary, 0.12);
     transform: translateY(-3px);
   }
 
@@ -339,13 +388,7 @@ label:focus-visible {
     gap: 0.45rem;
 
     li {
-      background-color: $color-bg-subtle;
-      color: $color-dark-secondary;
-      border: 1px solid $color-border;
-      font-family: $font-mono;
-      font-size: 0.78rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.35rem;
+      @extend %chip;
     }
   }
 }
@@ -355,7 +398,7 @@ label:focus-visible {
 // ==========================================================================
 .metrics-banner {
   background-color: $color-dark-primary;
-  color: #ffffff;
+  color: $color-white;
   border-radius: $radius-lg;
   padding: 2.5rem 2rem;
 
@@ -373,10 +416,376 @@ label:focus-visible {
     }
 
     .metric-label {
-      color: #cbd5e1;
+      color: $color-text-light;
       font-size: 0.95rem;
     }
   }
+}
+
+// ==========================================================================
+// Pagina Progetti: griglia responsive senza overflow anche a 320px
+// ==========================================================================
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 1.75rem;
+}
+
+.project-card {
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: box-shadow $transition-duration $transition-timing,
+              transform $transition-duration $transition-timing;
+
+  &:hover {
+    box-shadow: 0 14px 28px -10px rgba($color-dark-primary, 0.14);
+    transform: translateY(-3px);
+  }
+}
+
+.project-visual {
+  background-color: $color-dark-primary;
+  color: $color-white;
+  padding: 1rem 1.35rem;
+  border-bottom: 3px solid $color-accent;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  .project-code {
+    font-family: $font-mono;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $color-accent-light;
+  }
+
+  .project-domain {
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    color: $color-text-light;
+    background-color: $color-dark-secondary;
+    padding: 0.2rem 0.6rem;
+    border-radius: $radius-sm;
+  }
+
+  img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    margin-top: 0.65rem;
+    border: 1px solid rgba($color-white, 0.12);
+  }
+}
+
+.project-body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  h2 {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.project-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  li {
+    @extend %chip;
+  }
+}
+
+.project-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid $color-border;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  .project-outcome {
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $color-dark-secondary;
+  }
+
+  .project-link {
+    color: $color-accent;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: color $transition-duration $transition-timing;
+
+    &:hover {
+      color: $color-accent-hover;
+      text-decoration: underline;
+    }
+  }
+}
+
+// ==========================================================================
+// Pagina Curriculum Vitae: scheda profilo, timeline e competenze
+// ==========================================================================
+.cv-profile-card {
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 1.75rem;
+  box-shadow: 0 8px 20px -10px rgba($color-dark-primary, 0.08);
+
+  img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: $radius-pill;
+    border: 3px solid $color-accent;
+    display: block;
+    margin: 0 auto 1.15rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    text-align: center;
+    margin-bottom: 0.25rem;
+  }
+
+  .cv-role {
+    font-family: $font-mono;
+    font-size: 0.82rem;
+    color: $color-accent;
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 1rem 0 0;
+    margin: 0 0 1.25rem;
+    border-top: 1px solid $color-border;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    color: $color-text-muted;
+
+    a {
+      color: $color-accent;
+      text-decoration: none;
+      word-break: break-word;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.cv-section-card {
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid $color-border;
+  }
+}
+
+.cv-timeline {
+  position: relative;
+  padding-left: $timeline-padding-left;
+  border-left: $timeline-border-width solid $color-border-strong;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  .cv-timeline-item {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: $timeline-dot-left;
+      top: 0.35rem;
+      width: $timeline-dot-size;
+      height: $timeline-dot-size;
+      border-radius: $radius-pill;
+      background-color: $color-accent;
+      border: 2px solid $color-white;
+    }
+  }
+
+  .cv-date {
+    display: inline-block;
+    font-family: $font-mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $color-accent;
+    margin-bottom: 0.25rem;
+  }
+
+  h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 0.2rem;
+  }
+
+  .cv-company {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $color-text-muted;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.cv-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  li {
+    @extend %chip;
+  }
+}
+
+// ==========================================================================
+// Pagina Contattami: recapiti diretti e modulo accessibile
+// ==========================================================================
+.contact-info-card,
+.contact-form-card {
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 1.75rem;
+  height: 100%;
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $color-dark-primary;
+    margin-bottom: 1rem;
+  }
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  li {
+    background-color: $color-bg-subtle;
+    border: 1px solid $color-border;
+    border-radius: 0.5rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .contact-label {
+    display: block;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    margin-bottom: 0.25rem;
+  }
+
+  a {
+    color: $color-accent;
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-word;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.form-group-tech {
+  margin-bottom: 1.15rem;
+}
+
+.form-label-tech {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: $color-dark-primary;
+  margin-bottom: 0.4rem;
+}
+
+.form-control-tech {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  font-family: $font-sans;
+  font-size: 0.95rem;
+  color: $color-text-main;
+  background-color: $color-white;
+  border: 1px solid $color-border-strong;
+  border-radius: 0.5rem;
+  transition: border-color $transition-duration $transition-timing,
+              box-shadow $transition-duration $transition-timing;
+
+  &:focus {
+    outline: none;
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px rgba($color-accent, 0.16);
+  }
+}
+
+.form-note {
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  margin-top: 0.85rem;
 }
 
 // ==========================================================================
@@ -384,12 +793,12 @@ label:focus-visible {
 // ==========================================================================
 .site-footer {
   background-color: $color-dark-primary;
-  color: #cbd5e1;
+  color: $color-text-light;
   padding: 3rem 0 2rem;
   margin-top: auto;
 
   .footer-title {
-    color: #ffffff;
+    color: $color-white;
     font-weight: 700;
     font-size: 1.15rem;
     margin-bottom: 0.5rem;
@@ -404,10 +813,10 @@ label:focus-visible {
     gap: 1.25rem;
 
     a {
-      color: #e2e8f0;
+      color: $color-border;
       text-decoration: none;
       font-weight: 500;
-      transition: $transition-base;
+      transition: color $transition-duration $transition-timing;
 
       &:hover {
         color: $color-accent-light;
@@ -417,588 +826,39 @@ label:focus-visible {
   }
 
   .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba($color-white, 0.12);
     margin-top: 2rem;
     padding-top: 1.5rem;
     font-size: 0.88rem;
-    color: #94a3b8;
+    color: $color-text-subtle-light;
   }
 }
-
-
 
 // ==========================================================================
-// Pagina Progetti: Layout con CSS Grid e Flexbox
+// Stili dedicati alla stampa del Curriculum Vitae
 // ==========================================================================
-.page-header {
-  background-color: $color-dark-primary;
-  color: #ffffff;
-  padding: 3.75rem 0 3.25rem;
-  border-bottom: 4px solid $color-accent;
-
-  .page-kicker {
-    display: inline-block;
-    font-family: $font-mono;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: $color-accent-light;
-    margin-bottom: 0.75rem;
-  }
-
-  .page-title {
-    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 1rem;
-  }
-
-  .page-description {
-    color: #cbd5e1;
-    font-size: 1.08rem;
-    max-width: 65ch;
-    margin-bottom: 0;
-  }
-}
-
-// Griglia principale dei progetti realizzata con CSS Grid
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 2rem;
-  align-items: stretch;
-}
-
-// Singola scheda progetto strutturata internamente con Flexbox
-.project-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: #ffffff;
-  border: 1px solid $color-border;
-  border-radius: $radius-lg;
-  overflow: hidden;
-  transition: $transition-base;
-
-  &:hover {
-    border-color: $color-dark-primary;
-    box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.16);
-    transform: translateY(-4px);
-  }
-
-  .project-visual {
-    background: linear-gradient(135deg, $color-dark-primary 0%, $color-dark-secondary 100%);
-    color: #ffffff;
-    padding: 1.5rem 1.75rem;
-    border-bottom: 3px solid $color-accent;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-
-    .project-code {
-      font-family: $font-mono;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: $color-accent-light;
-      background-color: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.25rem 0.65rem;
-      border-radius: 0.4rem;
-    }
-
-    .project-domain {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    // Se inserisco un'immagine esportata da Canva dentro .project-visual
-    img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      display: block;
-    }
-  }
-
-  .project-body {
-    padding: 1.75rem;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-
-    h2 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: $color-dark-primary;
-      margin-bottom: 0.75rem;
-      line-height: 1.35;
-    }
-
-    p {
-      color: $color-text-muted;
-      font-size: 0.96rem;
-      margin-bottom: 1.35rem;
-    }
-  }
-
-  // Elenco tecnologie allineato con Flexbox
-  .project-meta {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.5rem 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-
-    li {
-      font-family: $font-mono;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: $color-dark-secondary;
-      background-color: $color-bg-subtle;
-      border: 1px solid $color-border;
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.35rem;
-    }
-  }
-
-  // Piede della card allineato in basso tramite Flexbox
-  .project-footer {
-    margin-top: auto;
-    padding-top: 1.15rem;
-    border-top: 1px solid $color-border;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-
-    .project-outcome {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: $color-dark-primary;
-    }
-
-    .project-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: $color-accent;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      transition: $transition-base;
-
-      &:hover {
-        color: $color-dark-primary;
-        text-decoration: underline;
-      }
-    }
-  }
-}
-
-
-
-// ==========================================================================
-// Pagina Curriculum Vitae: Timeline esperienze e colonna competenze
-// ==========================================================================
-.cv-profile-card {
-  background-color: $color-bg-subtle;
-  border: 1px solid $color-border;
-  border-left: 5px solid $color-dark-primary;
-  border-radius: $radius-md;
-  padding: 1.75rem;
-  margin-bottom: 2.5rem;
-
-  .cv-mini-avatar {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid $color-dark-primary;
-    flex-shrink: 0;
-  }
-
-  .cv-contact-list {
-    list-style: none;
-    padding: 0;
-    margin: 0.75rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem 1.35rem;
-    font-size: 0.92rem;
-    color: $color-text-muted;
-
-    a {
-      color: $color-accent;
-      font-weight: 600;
-      text-decoration: none;
-
-      &:hover {
-        color: $color-dark-primary;
-        text-decoration: underline;
-      }
-    }
-  }
-}
-
-.cv-section-title {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: $color-dark-primary;
-  letter-spacing: -0.02em;
-  padding-bottom: 0.65rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 2px solid $color-dark-primary;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  .cv-section-code {
-    font-family: $font-mono;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: $color-accent;
-  }
-}
-
-// Timeline verticale per esperienze e formazione
-.cv-timeline {
-  position: relative;
-  padding-left: 1.75rem;
-  border-left: 2px solid $color-border;
-  margin-bottom: 2.75rem;
-
-  .cv-item {
-    position: relative;
-    padding-bottom: 2rem;
-
-    &:last-child {
-      padding-bottom: 0;
-    }
-
-    &::before {
-      content: '';
-      position: absolute;
-      left: -2.18rem;
-      top: 0.35rem;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background-color: $color-dark-primary;
-      border: 3px solid $color-accent-light;
-    }
-  }
-
-  .cv-period {
-    display: inline-block;
-    font-family: $font-mono;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: $color-accent;
-    background-color: rgba(2, 132, 199, 0.08);
-    padding: 0.2rem 0.6rem;
-    border-radius: 0.35rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .cv-role {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: $color-dark-primary;
-    margin-bottom: 0.2rem;
-  }
-
-  .cv-company {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: $color-text-muted;
-    margin-bottom: 0.75rem;
-  }
-
-  .cv-tasks {
-    padding-left: 1.15rem;
-    margin-bottom: 0;
-    color: $color-text-main;
-    font-size: 0.95rem;
-
-    li {
-      margin-bottom: 0.4rem;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
-  }
-}
-
-// Schede laterali per istruzione, competenze e lingue
-.cv-side-box {
-  background-color: #ffffff;
-  border: 1px solid $color-border;
-  border-top: 4px solid $color-dark-primary;
-  border-radius: $radius-md;
-  padding: 1.5rem;
-  margin-bottom: 1.75rem;
-
-  h2 {
-    font-size: 1.18rem;
-    font-weight: 700;
-    color: $color-dark-primary;
-    margin-bottom: 1.1rem;
-  }
-
-  .edu-item {
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid $color-border;
-
-    &:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: none;
-    }
-
-    .edu-date {
-      font-family: $font-mono;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: $color-accent;
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .edu-title {
-      font-weight: 700;
-      font-size: 1rem;
-      color: $color-dark-primary;
-      margin-bottom: 0.15rem;
-    }
-
-    .edu-school {
-      font-size: 0.9rem;
-      color: $color-text-muted;
-      margin-bottom: 0;
-    }
-  }
-
-  .skill-group-label {
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: $color-dark-secondary;
-    margin: 1rem 0 0.5rem;
-
-    &:first-of-type {
-      margin-top: 0;
-    }
-  }
-
-  .cv-tags {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-
-    li {
-      background-color: $color-bg-subtle;
-      color: $color-dark-primary;
-      border: 1px solid $color-border;
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 0.28rem 0.65rem;
-      border-radius: 0.35rem;
-    }
-  }
-}
-
-.cv-gdpr-note {
-  font-size: 0.84rem;
-  color: $color-text-muted;
-  border-top: 1px solid $color-border;
-  padding-top: 1.25rem;
-  margin-top: 2rem;
-}
-
-// Ottimizzazione per la stampa del CV dal browser
 @media print {
   .site-header,
   .site-footer,
-  .print-hide {
+  .btn-tech-primary,
+  .btn-tech-outline {
     display: none !important;
   }
 
-  .page-header {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    padding: 1rem 0 !important;
-    border-bottom: 2px solid #000000 !important;
-
-    .page-description,
-    .page-kicker {
-      color: #333333 !important;
-    }
+  body {
+    background-color: $color-white !important;
+    color: $color-dark-primary !important;
+    font-size: 11pt;
   }
 
   .section-block {
-    padding: 1.5rem 0 !important;
-  }
-}
-
-
-
-// ==========================================================================
-// Pagina Contattami: Card recapiti e form accessibile senza JavaScript
-// ==========================================================================
-.contact-info-card {
-  background-color: $color-dark-primary;
-  color: #ffffff;
-  border-radius: $radius-lg;
-  padding: 2rem;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-top: 4px solid $color-accent;
-
-  h2 {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 0.85rem;
+    padding: 0.75rem 0 !important;
   }
 
-  .contact-intro {
-    color: #cbd5e1;
-    font-size: 0.96rem;
-    margin-bottom: 1.75rem;
+  .cv-profile-card,
+  .cv-section-card {
+    box-shadow: none !important;
+    border: 1px solid $color-border-strong !important;
+    break-inside: avoid;
   }
-
-  .contact-channels {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-
-    li {
-      background-color: $color-dark-secondary;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: $radius-md;
-      padding: 1rem 1.15rem;
-    }
-
-    .channel-label {
-      display: block;
-      font-family: $font-mono;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: $color-accent-light;
-      text-transform: uppercase;
-      margin-bottom: 0.25rem;
-    }
-
-    a,
-    span.channel-value {
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.96rem;
-      text-decoration: none;
-      word-break: break-word;
-    }
-
-    a:hover {
-      color: $color-accent-light;
-      text-decoration: underline;
-    }
-  }
-
-  .contact-availability {
-    font-size: 0.88rem;
-    color: #94a3b8;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    padding-top: 1.15rem;
-    margin-bottom: 0;
-  }
-}
-
-.contact-form-card {
-  background-color: #ffffff;
-  border: 1px solid $color-border;
-  border-radius: $radius-lg;
-  padding: 2rem;
-  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.1);
-
-  h2 {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: $color-dark-primary;
-    margin-bottom: 0.5rem;
-  }
-
-  .form-subtitle {
-    color: $color-text-muted;
-    font-size: 0.95rem;
-    margin-bottom: 1.75rem;
-  }
-}
-
-.form-label-tech {
-  display: block;
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: $color-dark-primary;
-  margin-bottom: 0.45rem;
-
-  .required-mark {
-    color: $color-accent;
-    font-weight: 700;
-  }
-}
-
-.form-control-tech {
-  width: 100%;
-  padding: 0.75rem 0.95rem;
-  font-family: $font-sans;
-  font-size: 0.98rem;
-  color: $color-text-main;
-  background-color: $color-bg-subtle;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 0.5rem;
-  transition: $transition-base;
-
-  &:focus {
-    background-color: #ffffff;
-    border-color: $color-accent;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
-  }
-}
-
-.form-privacy-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  font-size: 0.88rem;
-  color: $color-text-muted;
-
-  input[type='checkbox'] {
-    margin-top: 0.25rem;
-    width: 1.05rem;
-    height: 1.05rem;
-    accent-color: $color-dark-primary;
-    flex-shrink: 0;
-  }
-}
-
-.form-helper-note {
-  font-size: 0.84rem;
-  color: $color-text-muted;
-  margin-top: 1rem;
-  margin-bottom: 0;
 }

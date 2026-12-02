@@ -1,6 +1,16 @@
+.cv-tags li, .project-meta li, .skill-card .tech-list li {
+  background-color: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+}
+
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 100%;
 }
 
 body {
@@ -10,12 +20,19 @@ body {
   line-height: 1.7;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
 label:focus-visible {
   outline: 3px solid #0284c7;
@@ -46,6 +63,7 @@ label:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  transition: color 0.25s ease;
 }
 .site-header .brand-logo .brand-badge {
   background-color: #0284c7;
@@ -73,6 +91,7 @@ label:focus-visible {
   font-weight: 600;
   cursor: pointer;
   user-select: none;
+  transition: background-color 0.25s ease;
 }
 .site-header .menu-toggle-btn:hover {
   background-color: #1e293b;
@@ -93,7 +112,7 @@ label:focus-visible {
   font-size: 0.95rem;
   padding: 0.5rem 0.95rem;
   border-radius: 0.5rem;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .site-header .nav-links a:hover, .site-header .nav-links a.active {
   color: #ffffff;
@@ -171,15 +190,22 @@ label:focus-visible {
 }
 
 .btn-tech-primary {
+  padding: 0.75rem 1.5rem;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  border-radius: 0.5rem;
+  border: 2px solid #0f172a;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   background-color: #0f172a;
   color: #ffffff;
-  border: 2px solid #0f172a;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.25s ease;
 }
 .btn-tech-primary:hover {
   background-color: #1e293b;
@@ -189,15 +215,22 @@ label:focus-visible {
 }
 
 .btn-tech-outline {
+  padding: 0.75rem 1.5rem;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  border-radius: 0.5rem;
+  border: 2px solid #0f172a;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   background-color: transparent;
   color: #0f172a;
-  border: 2px solid #0f172a;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  border-radius: 0.5rem;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.25s ease;
 }
 .btn-tech-outline:hover {
   background-color: #0f172a;
@@ -239,7 +272,7 @@ label:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: all 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 .skill-card:hover {
   border-top-color: #0284c7;
@@ -273,16 +306,6 @@ label:focus-visible {
   flex-wrap: wrap;
   gap: 0.45rem;
 }
-.skill-card .tech-list li {
-  background-color: #f8fafc;
-  color: #1e293b;
-  border: 1px solid #e2e8f0;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.78rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 0.35rem;
-}
-
 .metrics-banner {
   background-color: #0f172a;
   color: #ffffff;
@@ -304,6 +327,324 @@ label:focus-visible {
 .metrics-banner .metric-item .metric-label {
   color: #cbd5e1;
   font-size: 0.95rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 1.75rem;
+}
+
+.project-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.project-card:hover {
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.14);
+  transform: translateY(-3px);
+}
+
+.project-visual {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 1rem 1.35rem;
+  border-bottom: 3px solid #0284c7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.project-visual .project-code {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+.project-visual .project-domain {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  background-color: #1e293b;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+}
+.project-visual img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  margin-top: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.project-body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.project-body h2 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+.project-body p {
+  color: #475569;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.project-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.project-footer .project-outcome {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+.project-footer .project-link {
+  color: #0284c7;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.project-footer .project-link:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+.cv-profile-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.75rem;
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.08);
+}
+.cv-profile-card img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 9999px;
+  border: 3px solid #0284c7;
+  display: block;
+  margin: 0 auto 1.15rem;
+}
+.cv-profile-card h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+.cv-profile-card .cv-role {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.82rem;
+  color: #0284c7;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.cv-profile-card ul {
+  list-style: none;
+  padding: 1rem 0 0;
+  margin: 0 0 1.25rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  color: #475569;
+}
+.cv-profile-card ul a {
+  color: #0284c7;
+  text-decoration: none;
+  word-break: break-word;
+}
+.cv-profile-card ul a:hover {
+  text-decoration: underline;
+}
+
+.cv-section-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+.cv-section-card h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.cv-timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.cv-timeline .cv-timeline-item {
+  position: relative;
+}
+.cv-timeline .cv-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 0.85rem / 2 - 2px / 2);
+  top: 0.35rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 9999px;
+  background-color: #0284c7;
+  border: 2px solid #ffffff;
+}
+.cv-timeline .cv-date {
+  display: inline-block;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0284c7;
+  margin-bottom: 0.25rem;
+}
+.cv-timeline h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+.cv-timeline .cv-company {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.6rem;
+}
+.cv-timeline p {
+  color: #475569;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.cv-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.contact-info-card,
+.contact-form-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.75rem;
+  height: 100%;
+}
+.contact-info-card h2,
+.contact-form-card h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.contact-list li {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+}
+.contact-list .contact-label {
+  display: block;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 0.25rem;
+}
+.contact-list a {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+}
+.contact-list a:hover {
+  text-decoration: underline;
+}
+
+.form-group-tech {
+  margin-bottom: 1.15rem;
+}
+
+.form-label-tech {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #0f172a;
+  margin-bottom: 0.4rem;
+}
+
+.form-control-tech {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.form-control-tech:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.form-note {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-top: 0.85rem;
 }
 
 .site-footer {
@@ -330,7 +671,7 @@ label:focus-visible {
   color: #e2e8f0;
   text-decoration: none;
   font-weight: 500;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease;
 }
 .site-footer .footer-links a:hover {
   color: #38bdf8;
@@ -344,151 +685,27 @@ label:focus-visible {
   color: #94a3b8;
 }
 
-.page-header {
-  background-color: #0f172a;
-  color: #ffffff;
-  padding: 3.75rem 0 3.25rem;
-  border-bottom: 4px solid #0284c7;
-}
-.page-header .page-kicker {
-  display: inline-block;
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #38bdf8;
-  margin-bottom: 0.75rem;
-}
-.page-header .page-title {
-  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
-}
-.page-header .page-description {
-  color: #cbd5e1;
-  font-size: 1.08rem;
-  max-width: 65ch;
-  margin-bottom: 0;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 2rem;
-  align-items: stretch;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  overflow: hidden;
-  transition: all 0.25s ease;
-}
-.project-card:hover {
-  border-color: #0f172a;
-  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.16);
-  transform: translateY(-4px);
-}
-.project-card .project-visual {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #ffffff;
-  padding: 1.5rem 1.75rem;
-  border-bottom: 3px solid #0284c7;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.project-card .project-visual .project-code {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #38bdf8;
-  background-color: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 0.25rem 0.65rem;
-  border-radius: 0.4rem;
-}
-.project-card .project-visual .project-domain {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #e2e8f0;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.project-card .project-visual img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  display: block;
-}
-.project-card .project-body {
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-.project-card .project-body h2 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.75rem;
-  line-height: 1.35;
-}
-.project-card .project-body p {
-  color: #475569;
-  font-size: 0.96rem;
-  margin-bottom: 1.35rem;
-}
-.project-card .project-meta {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.5rem 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.project-card .project-meta li {
-  font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: #1e293b;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  padding: 0.25rem 0.6rem;
-  border-radius: 0.35rem;
-}
-.project-card .project-footer {
-  margin-top: auto;
-  padding-top: 1.15rem;
-  border-top: 1px solid #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-.project-card .project-footer .project-outcome {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-.project-card .project-footer .project-link {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #0284c7;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: all 0.25s ease;
-}
-.project-card .project-footer .project-link:hover {
-  color: #0f172a;
-  text-decoration: underline;
+@media print {
+  .site-header,
+  .site-footer,
+  .btn-tech-primary,
+  .btn-tech-outline {
+    display: none !important;
+  }
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+  }
+  .section-block {
+    padding: 0.75rem 0 !important;
+  }
+  .cv-profile-card,
+  .cv-section-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */
